@@ -1090,10 +1090,10 @@ Feliz Navidad, mi vida hermosa preciosa bella. ❤️✨ Que este sea uno de muc
       gorro: { n:'Gorro', opciones:{
         nada:{n:'Nada',e:'🚫',svg:''},
         santa:{n:'Santa',e:'🎅',svg:`<g transform="rotate(-10 200 140)">
-          <path d="M146 146 Q166 64 246 70 Q292 74 306 118 L268 104 Q258 126 256 146 Z" fill="#c8102e"/>
-          <path d="M246 70 Q292 74 306 118 L268 104 Q264 86 246 70 Z" fill="#9a0b22"/>
+          <path d="M148 146 Q170 86 240 90 Q282 94 298 128 L264 116 Q256 132 254 146 Z" fill="#c8102e"/>
+          <path d="M240 90 Q282 94 298 128 L264 116 Q258 100 240 90 Z" fill="#9a0b22"/>
           <rect x="136" y="134" width="128" height="26" rx="13" fill="#fff"/>
-          <circle cx="306" cy="120" r="15" fill="#fff"/></g>`},
+          <g fill="#fff"><circle cx="298" cy="130" r="13"/><circle cx="291" cy="124" r="6"/><circle cx="305" cy="124" r="6"/></g></g>`},
         reno:{n:'Reno',e:'🦌',svg:`
           <path d="M150 162 Q200 112 250 162" stroke="#5b3720" stroke-width="7" fill="none"/>
           <g stroke="#9a6a3a" stroke-width="8" fill="none" stroke-linecap="round">
@@ -1101,10 +1101,10 @@ Feliz Navidad, mi vida hermosa preciosa bella. ❤️✨ Que este sea uno de muc
             <path d="M232 138 L250 92 M242 112 L268 104 M247 100 L240 78"/></g>
           <circle cx="150" cy="92" r="0" /><path d="M170 140 l-6 -10 10 0 Z M230 140 l6 -10 -10 0Z" fill="#2f7a3c"/>`},
         elfo:{n:'Elfo',e:'🧝',svg:`<g transform="rotate(8 200 140)">
-          <path d="M148 146 Q180 70 230 52 Q258 44 278 70 Q256 66 246 80 Q252 120 252 146 Z" fill="#1f8a4c"/>
+          <path d="M148 146 Q178 88 226 76 Q254 70 272 92 Q252 88 244 100 Q252 126 252 146 Z" fill="#1f8a4c"/>
           <rect x="140" y="134" width="120" height="24" rx="6" fill="#c8102e"/>
           <path d="M140 146 h120" stroke="#ffd25e" stroke-width="3" stroke-dasharray="6 6"/>
-          <circle cx="280" cy="72" r="9" fill="#ffd25e" stroke="#c99a1e" stroke-width="2"/></g>`},
+          <circle cx="274" cy="94" r="9" fill="#ffd25e" stroke="#c99a1e" stroke-width="2"/></g>`},
         acebo:{n:'Acebo',e:'🌿',svg:`
           <path d="M148 156 Q200 118 252 156" stroke="#c8102e" stroke-width="6" fill="none"/>
           ${[[168,138,-30],[188,128,-10],[212,128,10],[232,138,30]].map(([x,y,r])=>`<path transform="rotate(${r} ${x} ${y})" d="M${x-14} ${y} q7 -9 14 0 q7 -9 14 0 q-7 9 -14 0 q-7 9 -14 0 Z" fill="#1f7a3c"/>`).join('')}
@@ -1136,6 +1136,87 @@ Feliz Navidad, mi vida hermosa preciosa bella. ❤️✨ Que este sea uno de muc
       }},
     };
 
+    // ---- Más accesorios ----
+    const estrella5 = (x,y,r,c,b)=>`<path transform="translate(${x} ${y})" d="M0 ${-r} L${r*.29} ${-r*.4} L${r*.95} ${-r*.31} L${r*.47} ${r*.15} L${r*.59} ${r*.81} L0 ${r*.5} L${-r*.59} ${r*.81} L${-r*.47} ${r*.15} L${-r*.95} ${-r*.31} L${-r*.29} ${-r*.4} Z" fill="${c}" stroke="${b}" stroke-width="2" stroke-linejoin="round"/>`;
+    const pascua = (x,y,s)=>`<g transform="translate(${x} ${y}) scale(${s})">${[0,45,90,135,180,225,270,315].map(a=>`<ellipse transform="rotate(${a})" cx="0" cy="-9" rx="4.2" ry="9" fill="${a%90?'#b5122b':'#d91a2a'}"/>`).join('')}<circle r="3.6" fill="#f2c94c"/><circle cx="-1.5" cy="-1" r="1.1" fill="#1f7a3c"/><circle cx="1.6" cy="1.2" r="1.1" fill="#1f7a3c"/></g>`;
+    Object.assign(ACC.gorro.opciones, {
+      corona:{n:'Corona',e:'👑',svg:`
+        <path d="M156 144 L160 102 L180 124 L200 90 L220 124 L240 102 L244 144 Z" fill="#f2c94c" stroke="#b8901e" stroke-width="2.5" stroke-linejoin="round"/>
+        <rect x="153" y="134" width="94" height="14" rx="5" fill="#e0b23a" stroke="#b8901e" stroke-width="2"/>
+        <circle cx="200" cy="141" r="4.5" fill="#d91a2a"/><circle cx="177" cy="141" r="3.4" fill="#2f7ae0"/><circle cx="223" cy="141" r="3.4" fill="#1f8a4c"/>
+        <circle cx="160" cy="102" r="4" fill="#fff6c8"/><circle cx="200" cy="90" r="4.5" fill="#fff6c8"/><circle cx="240" cy="102" r="4" fill="#fff6c8"/>`},
+      lana:{n:'Gorro lana',e:'🧶',svg:`
+        <defs><pattern id="lanaRayas" width="20" height="14" patternUnits="userSpaceOnUse"><rect width="20" height="14" fill="#c8102e"/><rect y="7" width="20" height="7" fill="#f4efe6"/><path d="M0 3.5 h20 M0 10.5 h20" stroke="#000" stroke-opacity=".08" stroke-width="2" stroke-dasharray="3 2"/></pattern></defs>
+        <path d="M142 148 Q140 94 200 90 Q260 94 258 148 Z" fill="url(#lanaRayas)"/>
+        <rect x="136" y="134" width="128" height="24" rx="10" fill="#f4efe6"/>
+        <path d="M146 138 v16 M156 138 v16 M166 138 v16 M176 138 v16 M186 138 v16 M196 138 v16 M206 138 v16 M216 138 v16 M226 138 v16 M236 138 v16 M246 138 v16 M256 138 v16" stroke="#d9d2c4" stroke-width="2"/>
+        <g fill="#fff"><circle cx="200" cy="86" r="14"/><circle cx="190" cy="80" r="7"/><circle cx="211" cy="79" r="7"/><circle cx="208" cy="93" r="7"/><circle cx="191" cy="92" r="7"/></g>`},
+      diadema:{n:'Estrellas',e:'🌟',svg:`
+        <path d="M150 160 Q200 116 250 160" stroke="#d4af37" stroke-width="6" fill="none" stroke-linecap="round"/>
+        <path d="M176 132 Q170 116 166 96 M224 132 Q230 116 234 96" stroke="#d4af37" stroke-width="2.5" fill="none"/>
+        ${estrella5(166,92,13,'#ffd25e','#c9971e')}${estrella5(234,92,13,'#ffd25e','#c9971e')}
+        <circle cx="172" cy="86" r="2" fill="#fff"/><circle cx="240" cy="86" r="2" fill="#fff"/>`},
+      monote:{n:'Moño',e:'🎀',svg:`
+        <g transform="rotate(14 226 126)">
+          <path d="M226 128 Q196 96 188 118 Q184 140 226 128 Z" fill="#d91a2a" stroke="#8f0a1f" stroke-width="2"/>
+          <path d="M226 128 Q256 96 264 118 Q268 140 226 128 Z" fill="#d91a2a" stroke="#8f0a1f" stroke-width="2"/>
+          <path d="M222 132 L208 162 L218 158 L222 168 Z M230 132 L244 162 L234 158 L230 168 Z" fill="#b5122b"/>
+          <circle cx="226" cy="128" r="8" fill="#b5122b" stroke="#8f0a1f" stroke-width="2"/></g>`},
+    });
+    Object.assign(ACC.cuello.opciones, {
+      capa:{n:'Capa',e:'🦸',
+        atras:`<path d="M118 198 Q188 182 248 198 Q272 290 282 372 Q190 390 92 372 Q102 290 118 198 Z" fill="#b5122b"/>
+          <path d="M124 232 Q110 300 102 368" stroke="#8f0a1f" stroke-width="3" fill="none" opacity=".55"/>
+          <path d="M92 366 Q190 384 282 366 L284 382 Q190 402 90 382 Z" fill="#fff"/>`,
+        svg:`<path d="M148 286 Q200 314 252 286 L256 304 Q200 334 144 304 Z" fill="#fff"/>
+          <g fill="#f1ece2"><circle cx="160" cy="300" r="5"/><circle cx="180" cy="308" r="5"/><circle cx="220" cy="308" r="5"/><circle cx="240" cy="300" r="5"/></g>
+          <circle cx="200" cy="316" r="8" fill="#f2c94c" stroke="#b8901e" stroke-width="2"/>`},
+      corbatin:{n:'Corbatín',e:'✨',svg:`<path d="M200 302 L170 286 Q164 302 170 318 Z M200 302 L230 286 Q236 302 230 318 Z" fill="#e8b923" stroke="#a87c10" stroke-width="2" stroke-linejoin="round"/>
+        <rect x="193" y="295" width="14" height="14" rx="4" fill="#c9971e"/><circle cx="178" cy="296" r="1.8" fill="#fff"/><circle cx="222" cy="296" r="1.8" fill="#fff"/>`},
+      pascua:{n:'Flores',e:'🌺',svg:`<path d="M154 290 Q200 314 246 290" stroke="#1f7a3c" stroke-width="7" fill="none" stroke-linecap="round"/>
+        ${pascua(166,300,1.3)}${pascua(200,312,1.5)}${pascua(234,300,1.3)}`},
+    });
+    Object.assign(ACC.lentes.opciones, {
+      fiesta:{n:'2026',e:'🥳',svg:`<g fill="rgba(255,255,255,.15)" stroke="#e8b923" stroke-width="3.5"><rect x="160" y="184" width="34" height="26" rx="10"/><rect x="206" y="184" width="34" height="26" rx="10"/></g>
+        <path d="M194 196 h12" stroke="#e8b923" stroke-width="3"/>
+        <text x="200" y="177" text-anchor="middle" font-family="Georgia,serif" font-weight="700" font-size="18" fill="#ffd25e" stroke="#a87c10" stroke-width="1">2026</text>`},
+      sol:{n:'Sol',e:'🕶️',svg:`<g fill="#141414" stroke="#3a3a3a" stroke-width="2"><path d="M158 186 Q178 182 196 188 Q196 210 178 212 Q160 210 158 186 Z"/><path d="M204 188 Q222 182 242 186 Q240 210 222 212 Q204 210 204 188 Z"/></g>
+        <path d="M196 190 Q200 186 204 190" stroke="#3a3a3a" stroke-width="3" fill="none"/><path d="M164 191 l8 -2 M210 191 l8 -2" stroke="#fff" stroke-width="2.5" opacity=".55" stroke-linecap="round"/>`},
+      copos:{n:'Copos',e:'❄️',svg:`${[178,222].map(x=>`<g transform="translate(${x} 197)" stroke="#bfe6ff" stroke-width="3" stroke-linecap="round" fill="none">
+          <circle r="14" fill="rgba(191,230,255,.18)"/>${[0,60,120,180,240,300].map(a=>`<path transform="rotate(${a})" d="M0 -14 V-21 M-4 -19 L0 -21 L4 -19"/>`).join('')}</g>`).join('')}
+        <path d="M193 195 h14" stroke="#bfe6ff" stroke-width="3"/>`},
+    });
+    Object.assign(ACC.extras.opciones, {
+      muneco:{n:'Muñeco',e:'⛄',svg:`<g transform="translate(6 296) scale(1.18)">
+        <ellipse cx="34" cy="128" rx="34" ry="6" fill="#000" opacity=".2"/>
+        <circle cx="34" cy="100" r="28" fill="#f7fbff" stroke="#c9d8ea" stroke-width="2"/><circle cx="34" cy="56" r="20" fill="#f7fbff" stroke="#c9d8ea" stroke-width="2"/>
+        <circle cx="27" cy="52" r="2.4" fill="#222"/><circle cx="41" cy="52" r="2.4" fill="#222"/><path d="M34 57 L48 60 L34 61 Z" fill="#f28c28"/>
+        <path d="M18 68 Q34 76 50 68 L50 74 Q34 82 18 74 Z" fill="#2f7ae0"/><path d="M42 72 l4 16 6 -2 -4 -15 Z" fill="#2f7ae0"/>
+        <circle cx="34" cy="92" r="2.6" fill="#222"/><circle cx="34" cy="104" r="2.6" fill="#222"/>
+        <rect x="18" y="32" width="32" height="6" rx="2" fill="#222"/><rect x="23" y="14" width="22" height="20" rx="2" fill="#222"/><rect x="23" y="27" width="22" height="4" fill="#c8102e"/></g>`},
+      galleta:{n:'Galleta',e:'🍪',svg:`<g transform="translate(92 404) rotate(-10) scale(1.45)">
+        <path d="M18 0 a9 9 0 1 1 0.1 0 Z" fill="#b8733a"/><circle cx="18" cy="9" r="9" fill="#b8733a"/>
+        <path d="M8 17 h20 l12 6 -3 6 -9 -3 v8 l8 12 -6 4 -9 -10 -9 10 -6 -4 8 -12 v-8 l-9 3 -3 -6 Z" fill="#b8733a"/>
+        <g stroke="#fff" stroke-width="1.6" fill="none" stroke-linecap="round"><path d="M14 12 q4 3 8 0"/><path d="M1 24 l4 2 M35 26 l4 -2 M10 46 l4 -2 M22 44 l4 2"/></g>
+        <circle cx="15" cy="7" r="1.3" fill="#fff"/><circle cx="21" cy="7" r="1.3" fill="#fff"/><circle cx="18" cy="26" r="2" fill="#d91a2a"/><circle cx="18" cy="33" r="2" fill="#2f9e4c"/></g>`},
+      muerdago:{n:'Muérdago',e:'🌿',svg:`<g transform="translate(290 0) scale(1.6)">
+        <path d="M0 0 V34" stroke="#c8102e" stroke-width="2"/>
+        <path d="M0 34 q-22 -2 -28 14 q18 4 28 -14 Z M0 34 q22 -2 28 14 q-18 4 -28 -14 Z M0 34 q-8 14 -2 30 q10 -12 2 -30 Z" fill="#3a8f4a"/>
+        <circle cx="-4" cy="40" r="4" fill="#fbfbf2"/><circle cx="4" cy="42" r="4" fill="#fbfbf2"/><circle cx="0" cy="34" r="4" fill="#fbfbf2"/>
+        <path d="M-6 30 q6 -6 12 0 q-6 6 -12 0" fill="#d91a2a"/></g>`},
+      media:{n:'Media',e:'🧦',svg:`<g transform="translate(16 76) rotate(-6) scale(1.35)">
+        <path d="M6 0 H40 V54 Q40 64 30 70 L16 80 Q2 86 -2 74 Q-4 64 8 58 L6 0 Z" fill="#c8102e"/>
+        <rect x="2" y="0" width="42" height="14" rx="4" fill="#fff"/><path d="M-2 74 Q2 86 16 80 L12 70 Q4 68 -2 74 Z" fill="#fff"/>
+        ${estrella5(24,36,7,'#ffd25e','#c9971e')}<path d="M22 0 V-12" stroke="#c99a1e" stroke-width="2"/></g>`},
+      taza:{n:'Chocolate',e:'☕',svg:`<g transform="translate(276 394) scale(1.4)">
+        <path d="M4 6 q4 -10 0 -18 M14 4 q4 -10 0 -18 M24 6 q4 -10 0 -18" stroke="#fff" stroke-width="2" fill="none" opacity=".6"/>
+        <path d="M0 8 H32 L29 36 Q28 40 24 40 H8 Q4 40 3 36 Z" fill="#fff" stroke="#d9d2c4" stroke-width="1.5"/>
+        <path d="M32 14 q10 0 10 9 q0 9 -11 9" stroke="#fff" stroke-width="4" fill="none"/>
+        <ellipse cx="16" cy="9" rx="15" ry="3.5" fill="#6b3b1f"/><circle cx="11" cy="7" r="3.5" fill="#fff"/><circle cx="18" cy="6" r="3" fill="#ffe3ec"/>
+        <path d="M5 20 H31" stroke="#c8102e" stroke-width="4"/></g>`},
+      estrellas:{n:'Brillos',e:'✨',svg:`${[[60,120,8],[340,90,10],[90,210,6],[320,210,7],[40,300,6],[360,320,8],[200,30,7],[130,60,5],[280,50,6]].map(([x,y,r])=>estrella5(x,y,r,'#ffe58a','#ffd25e')).join('')}`},
+    });
+
     const estado = { fondo:'sala', gorro:'santa', cuello:'bandana', lentes:'nada', extras:new Set(['regalo']) };
 
     // Ilustración de Valkiria y dónde quedan su cabeza y su cuello en la escena (400 × 500)
@@ -1146,16 +1227,17 @@ Feliz Navidad, mi vida hermosa preciosa bella. ❤️✨ Que este sea uno de muc
     function armarSVG(conTexto){
       const acc = c => (ACC[c].opciones[estado[c]]||{}).svg || '';
       const ex = k => estado.extras.has(k) ? ACC.extras.opciones[k].svg : '';
+      const atras = c => (ACC[c].opciones[estado[c]]||{}).atras || '';
       return `<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 400 500" width="400" height="500"><defs>${DEFS}</defs>
         ${FONDOS[estado.fondo].svg}
         <ellipse cx="222" cy="446" rx="135" ry="13" fill="#000" opacity=".28"/>
-        ${ex('baston')}
+        ${atras('cuello')}${ex('muneco')}${ex('baston')}${ex('media')}${ex('muerdago')}
         <image href="${rutaFoto('valkiria.webp')}" xlink:href="${rutaFoto('valkiria.webp')}" x="${VALK.x}" y="${VALK.y}" width="${VALK.w}" height="${VALK.h}"/>
-        ${ex('regalo')}${ex('luces')}
+        ${ex('regalo')}${ex('galleta')}${ex('taza')}${ex('luces')}
         <g transform="${T_CUELLO}">${acc('cuello')}</g>
         <g transform="${T_CABEZA}">${acc('lentes')}</g>
         <g transform="${T_GORRO}">${acc('gorro')}</g>
-        ${ex('nieve')}
+        ${ex('nieve')}${ex('estrellas')}
         ${conTexto ? `<text x="200" y="484" text-anchor="middle" font-family="Georgia, serif" font-style="italic" font-size="20" fill="#fff" stroke="#000" stroke-opacity=".35" stroke-width="3" paint-order="stroke">Valkiria · Navidad ${DATOS.anio}</text>` : ''}
       </svg>`;
     }
@@ -1700,10 +1782,6 @@ Feliz Navidad, mi vida hermosa preciosa bella. ❤️✨ Que este sea uno de muc
     s.style.animationDuration = (9 + Math.random()*10) + 's';
     s.style.animationDelay = (-Math.random()*18) + 's';
     fondo.appendChild(s);
-  }
-</script>
-</body>
-</html>
   }
 </script>
 </body>
